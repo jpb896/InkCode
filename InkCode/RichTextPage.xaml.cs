@@ -412,16 +412,20 @@ namespace InkCode
             editor.Focus(FocusState.Programmatic);
         }
 
-        private void OpenHashDialog(object sender, RoutedEventArgs e)
+        private async void OpenHashDialog(object sender, RoutedEventArgs e)
         {
             editor.TextDocument.GetText(TextGetOptions.NoHidden, out docText);
+
+            // RichEditBox often appends a trailing carriage return (\r), clean it up:
+            docText = docText?.TrimEnd('\r', '\n');
+
             ContentDialog dialog = new ContentDialog();
             dialog.Title = "Encode and decode Base64 strings, compute hashes";
-            dialog.Content = new ComputeHashDialogContent();
+            dialog.Content = new ComputeHashDialogContent(docText); // Pass text directly
             dialog.CloseButtonText = "Close";
             dialog.DefaultButton = ContentDialogButton.Close;
             dialog.XamlRoot = this.XamlRoot;
-            dialog.ShowAsync();
+            await dialog.ShowAsync();
         }
     }
 }
