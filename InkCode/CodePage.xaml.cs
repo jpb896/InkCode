@@ -360,5 +360,21 @@ editor.Editor.GetText(editor.Editor.Length), Windows.Security.Cryptography.Binar
             MainPage.current.notCancelClicked = true;
             MainPage.current.diagOpen = false;
         }
+
+        private async void OpenHashDialog(object sender, RoutedEventArgs e)
+        {
+            string docText = editor.Editor.GetText(editor.Editor.Length);
+
+            // RichEditBox often appends a trailing carriage return (\r), clean it up:
+            docText = docText?.TrimEnd('\r', '\n');
+
+            ContentDialog dialog = new ContentDialog();
+            dialog.Title = "Encode and decode Base64 strings, compute hashes";
+            dialog.Content = new ComputeHashDialogContent(docText); // Pass text directly
+            dialog.CloseButtonText = "Close";
+            dialog.DefaultButton = ContentDialogButton.Close;
+            dialog.XamlRoot = this.XamlRoot;
+            await dialog.ShowAsync();
+        }
     }
 }
