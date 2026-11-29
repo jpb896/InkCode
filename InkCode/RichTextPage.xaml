@@ -124,6 +124,169 @@
                     Background="Transparent" BorderBrush="Transparent" l:Uids.Uid="SubscriptButton">
                                         <TextBlock FontSize="12" Text="X₂" />
                                     </ToggleButton>
+
+                                    <DropDownButton x:Name="fontColorButton"
+                                AutomationProperties.Name="Font color"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                RelativePanel.AlignRightWithPanel="True"
+                                ToolTipService.ToolTip="Font color">
+                                        <SymbolIcon Symbol="FontColor" />
+                                        <DropDownButton.Flyout>
+                                            <Flyout Placement="Bottom">
+                                                <VariableSizedWrapGrid MaximumRowsOrColumns="3"
+                                                   Orientation="Horizontal">
+                                                    <VariableSizedWrapGrid.Resources>
+                                                        <Style TargetType="Rectangle">
+                                                            <Setter Property="Width"
+                                                Value="32" />
+                                                            <Setter Property="Height"
+                                                Value="32" />
+                                                        </Style>
+                                                        <Style TargetType="Button">
+                                                            <Setter Property="Padding"
+                                                Value="0" />
+                                                            <Setter Property="MinWidth"
+                                                Value="0" />
+                                                            <Setter Property="MinHeight"
+                                                Value="0" />
+                                                            <Setter Property="Margin"
+                                                Value="6" />
+                                                        </Style>
+                                                    </VariableSizedWrapGrid.Resources>
+                                                    <Button AutomationProperties.Name="Red"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Red" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Orange"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Orange" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Yellow"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Yellow" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Green"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Green" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Blue"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Blue" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Indigo"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Indigo" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Violet"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Violet" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Gray"
+                                        Click="ColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Gray" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                </VariableSizedWrapGrid>
+                                            </Flyout>
+                                        </DropDownButton.Flyout>
+                                    </DropDownButton>
+                                    <DropDownButton x:Name="highlightColorButton"
+AutomationProperties.Name="Highlight color"
+Background="Transparent"
+BorderThickness="0"
+RelativePanel.AlignRightWithPanel="True"
+ToolTipService.ToolTip="Highlight color">
+                                        <SymbolIcon Symbol="Highlight" />
+                                        <DropDownButton.Flyout>
+                                            <Flyout Placement="Bottom">
+                                                <VariableSizedWrapGrid MaximumRowsOrColumns="3"
+                   Orientation="Horizontal">
+                                                    <VariableSizedWrapGrid.Resources>
+                                                        <Style TargetType="Rectangle">
+                                                            <Setter Property="Width"
+                Value="32" />
+                                                            <Setter Property="Height"
+                Value="32" />
+                                                        </Style>
+                                                        <Style TargetType="Button">
+                                                            <Setter Property="Padding"
+                Value="0" />
+                                                            <Setter Property="MinWidth"
+                Value="0" />
+                                                            <Setter Property="MinHeight"
+                Value="0" />
+                                                            <Setter Property="Margin"
+                Value="6" />
+                                                        </Style>
+                                                    </VariableSizedWrapGrid.Resources>
+                                                    <Button AutomationProperties.Name="Red"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Red" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Orange"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Orange" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Yellow"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Yellow" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Green"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Green" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Blue"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Blue" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Indigo"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Indigo" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Violet"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Violet" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                    <Button AutomationProperties.Name="Gray"
+        Click="BackgroundColorButton_Click">
+                                                        <Button.Content>
+                                                            <Rectangle Fill="Gray" />
+                                                        </Button.Content>
+                                                    </Button>
+                                                </VariableSizedWrapGrid>
+                                            </Flyout>
+                                        </DropDownButton.Flyout>
+                                    </DropDownButton>
                                 </StackPanel>
                             </StackPanel>
                         </controls:RibbonCollapsibleGroup>
@@ -227,7 +390,7 @@
                 </controls:Ribbon>
             </controls:Case>
             </controls:SwitchPresenter>
-        <RichEditBox x:Name="editor" VerticalAlignment="Stretch" Grid.Row="2" Style="{ThemeResource RichEditBoxStyle}" BorderThickness="0" SelectionChanged="editor_SelectionChanged" PreviewKeyDown="editor_KeyDown">
+        <RichEditBox x:Name="editor" VerticalAlignment="Stretch" Grid.Row="2" Style="{ThemeResource RichEditBoxStyle}" BorderThickness="0" SelectionChanged="editor_SelectionChanged" PreviewKeyDown="editor_KeyDown" TextChanged="editor_TextChanged">
             <RichEditBox.KeyboardAccelerators>
                 <KeyboardAccelerator
                     Key="B"

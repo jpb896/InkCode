@@ -1,3 +1,4 @@
+using ABI.WinUIEditor;
 using Microsoft.UI.Input;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
@@ -531,6 +532,42 @@ namespace InkCode
 
             ChangeListLevel(editor, shift ? -1 : +1);
             e.Handled = true;
+        }
+
+        private void ColorButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Extract the color of the button that was clicked.
+            Button clickedColor = (Button)sender;
+            var rectangle = (Microsoft.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
+            var color = ((Microsoft.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
+
+            editor.Document.Selection.CharacterFormat.ForegroundColor = color;
+
+            fontColorButton.Flyout.Hide();
+            editor.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
+            //currentColor = color;
+        }
+
+        private void BackgroundColorButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Extract the color of the button that was clicked.
+            Button clickedColor = (Button)sender;
+            var rectangle = (Microsoft.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
+            var color = ((Microsoft.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
+
+            editor.Document.Selection.CharacterFormat.BackgroundColor = color;
+
+            fontColorButton.Flyout.Hide();
+            editor.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
+            //currentColor = color;
+        }
+
+        private void editor_TextChanged(object sender, RoutedEventArgs e)
+        {
+           //if (editor.Document.Selection.CharacterFormat.ForegroundColor != currentColor)
+           //{
+           //     editor.Document.Selection.CharacterFormat.ForegroundColor = currentColor;
+           //}
         }
     }
 }
