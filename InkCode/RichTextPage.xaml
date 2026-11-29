@@ -147,6 +147,19 @@
                                     </ToggleButton>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <ToggleButton x:Name="BulletListButton" Background="Transparent" BorderBrush="Transparent" Click="BulletList">
+                                        <FontIcon Glyph="&#xE8FD;" FontSize="12"/>
+                                    </ToggleButton>
+                                    <ToggleButton x:Name="NumberedListButton" Background="Transparent" BorderBrush="Transparent" Click="NumberedList">
+                                        <Viewbox Width="13" Height="13">
+                                            <PathIcon Data="M4.375 4.175L4.375 7.825L3.425 7.825L3.425 4.175ZM4.375 4.175A0.475 0.475 0 1 1 3.425 4.175A0.475 0.475 0 1 1 4.375 4.175ZM4.375 7.825A0.475 0.475 0 1 1 3.425 7.825A0.475 0.475 0 1 1 4.375 7.825ZM4.201 4.543L3.101 5.443L2.499 4.707L3.599 3.807ZM4.375 4.175A0.475 0.475 0 1 1 3.425 4.175A0.475 0.475 0 1 1 4.375 4.175ZM3.275 5.075A0.475 0.475 0 1 1 2.325 5.075A0.475 0.475 0 1 1 3.275 5.075ZM8.35 5.25H21.25A0.75 0.75 0 0 1 21.25 6.75H8.35A0.75 0.75 0 0 1 8.35 5.25ZM1.881 11.183A1.625 1.625 0 1 1 4.831 12.257L4.053 11.712A0.675 0.675 0 1 0 2.828 11.266ZM2.829 11.225A0.475 0.475 0 1 1 1.879 11.225A0.475 0.475 0 1 1 2.829 11.225ZM4.917 11.985A0.475 0.475 0 1 1 3.967 11.985A0.475 0.475 0 1 1 4.917 11.985ZM4.743 12.352L2.501 14.192L1.899 13.458L4.141 11.617ZM4.917 11.985A0.475 0.475 0 1 1 3.967 11.985A0.475 0.475 0 1 1 4.917 11.985ZM2.675 13.825A0.475 0.475 0 1 1 1.725 13.825A0.475 0.475 0 1 1 2.675 13.825ZM2.2 13.35L4.9 13.35L4.9 14.3L2.2 14.3ZM2.675 13.825A0.475 0.475 0 1 1 1.725 13.825A0.475 0.475 0 1 1 2.675 13.825ZM5.375 13.825A0.475 0.475 0 1 1 4.425 13.825A0.475 0.475 0 1 1 5.375 13.825ZM8.35 11.25H21.25A0.75 0.75 0 0 1 21.25 12.75H8.35A0.75 0.75 0 0 1 8.35 11.25ZM2.243 16.58A1.337 1.337 0 1 1 3.5 18.375L3.5 17.425A0.387 0.387 0 1 0 3.136 16.905ZM3.165 16.743A0.475 0.475 0 1 1 2.215 16.743A0.475 0.475 0 1 1 3.165 16.743ZM3.975 17.9A0.475 0.475 0 1 1 3.025 17.9A0.475 0.475 0 1 1 3.975 17.9ZM3.5 17.425A1.438 1.438 0 1 1 2.149 19.354L3.042 19.029A0.487 0.487 0 1 0 3.5 18.375ZM3.975 17.9A0.475 0.475 0 1 1 3.025 17.9A0.475 0.475 0 1 1 3.975 17.9ZM3.071 19.192A0.475 0.475 0 1 1 2.121 19.192A0.475 0.475 0 1 1 3.071 19.192ZM8.35 17.25H21.25A0.75 0.75 0 0 1 21.25 18.75H8.35A0.75 0.75 0 0 1 8.35 17.25Z"/>
+                                        </Viewbox>
+                                    </ToggleButton>
+                                    <ToggleButton x:Name="LayeredListButton" Background="Transparent" BorderBrush="Transparent" Click="LayeredList">
+                                        <Viewbox Width="13" Height="13">
+                                            <PathIcon Data="M4.375 4.175L4.375 7.825L3.425 7.825L3.425 4.175ZM4.375 4.175A0.475 0.475 0 1 1 3.425 4.175A0.475 0.475 0 1 1 4.375 4.175ZM4.375 7.825A0.475 0.475 0 1 1 3.425 7.825A0.475 0.475 0 1 1 4.375 7.825ZM4.201 4.543L3.101 5.443L2.499 4.707L3.599 3.807ZM4.375 4.175A0.475 0.475 0 1 1 3.425 4.175A0.475 0.475 0 1 1 4.375 4.175ZM3.275 5.075A0.475 0.475 0 1 1 2.325 5.075A0.475 0.475 0 1 1 3.275 5.075ZM8.25 5.25H21.25A0.75 0.75 0 0 1 21.25 6.75H8.25A0.75 0.75 0 0 1 8.25 5.25ZM7.925 12A1.425 1.425 0 0 1 5.075 12L6.025 12A0.475 0.475 0 0 0 6.975 12ZM7.925 12A0.475 0.475 0 1 1 6.975 12A0.475 0.475 0 1 1 7.925 12ZM6.025 12A0.475 0.475 0 1 1 5.075 12A0.475 0.475 0 1 1 6.025 12ZM5.075 12A1.425 1.425 0 0 1 7.925 12L6.975 12A0.475 0.475 0 0 0 6.025 12ZM6.025 12A0.475 0.475 0 1 1 5.075 12A0.475 0.475 0 1 1 6.025 12ZM7.925 12A0.475 0.475 0 1 1 6.975 12A0.475 0.475 0 1 1 7.925 12ZM7.925 11.05L7.925 12.95L6.975 12.95L6.975 11.05ZM7.925 11.05A0.475 0.475 0 1 1 6.975 11.05A0.475 0.475 0 1 1 7.925 11.05ZM7.925 12.95A0.475 0.475 0 1 1 6.975 12.95A0.475 0.475 0 1 1 7.925 12.95ZM11.35 11.25H21.25A0.75 0.75 0 0 1 21.25 12.75H11.35A0.75 0.75 0 0 1 11.35 11.25ZM10.1 16.5A0.6 0.6 0 1 1 8.9 16.5A0.6 0.6 0 1 1 10.1 16.5ZM9.975 17.6L9.975 19.4L9.025 19.4L9.025 17.6ZM9.975 17.6A0.475 0.475 0 1 1 9.025 17.6A0.475 0.475 0 1 1 9.975 17.6ZM9.975 19.4A0.475 0.475 0 1 1 9.025 19.4A0.475 0.475 0 1 1 9.975 19.4ZM14.35 17.25H21.25A0.75 0.75 0 0 1 21.25 18.75H14.35A0.75 0.75 0 0 1 14.35 17.25Z" />
+                                        </Viewbox>
+                                    </ToggleButton>
                                     <Button Background="Transparent" BorderThickness="0" Click="ClearFormatting" l:Uids.Uid="ClearFormattingButton">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon Glyph="&#xED61;" FontSize="12"/>
@@ -214,7 +227,7 @@
                 </controls:Ribbon>
             </controls:Case>
             </controls:SwitchPresenter>
-        <RichEditBox x:Name="editor" VerticalAlignment="Stretch" Grid.Row="2" Style="{ThemeResource RichEditBoxStyle}" BorderThickness="0" SelectionChanged="editor_SelectionChanged">
+        <RichEditBox x:Name="editor" VerticalAlignment="Stretch" Grid.Row="2" Style="{ThemeResource RichEditBoxStyle}" BorderThickness="0" SelectionChanged="editor_SelectionChanged" PreviewKeyDown="editor_KeyDown">
             <RichEditBox.KeyboardAccelerators>
                 <KeyboardAccelerator
                     Key="B"

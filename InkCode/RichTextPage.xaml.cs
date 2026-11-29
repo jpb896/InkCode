@@ -1,3 +1,4 @@
+using Microsoft.UI.Input;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -10,6 +11,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Windows.Storage;
 using Windows.Storage.Streams;
+using Windows.System;
 using Windows.UI;
 using WinRT.Interop;
 using WinUI3Localizer;
@@ -321,6 +323,8 @@ namespace InkCode
             CenterAlignButton.IsChecked = editor.Document.Selection.ParagraphFormat.Alignment == ParagraphAlignment.Center;
             RightAlignButton.IsChecked = editor.Document.Selection.ParagraphFormat.Alignment == ParagraphAlignment.Right;
             JustifyAlignButton.IsChecked = editor.Document.Selection.ParagraphFormat.Alignment == ParagraphAlignment.Justify;
+
+            UpdateListButtons();
         }
 
         private async void IncludeAuthorInformation(object sender, RoutedEventArgs e)
@@ -426,6 +430,107 @@ namespace InkCode
             dialog.DefaultButton = ContentDialogButton.Close;
             dialog.XamlRoot = this.XamlRoot;
             await dialog.ShowAsync();
+        }
+
+        // Marker style per nesting level (1. → a. → i.)
+        private static readonly MarkerType[] NumberedLevels =
+        {
+    MarkerType.Arabic,
+    MarkerType.LowercaseEnglishLetter,
+    MarkerType.LowercaseRoman,
+};
+
+        private enum ListKind { None, Bullet, Numbered, Layered }
+
+        private const float Step = 36f;
+        private const float Hanging = 18f;
+
+        private static ListKind GetKind(ITextParagraphFormat fmt)
+        {
+            var t = fmt.ListType;
+            if (t == MarkerType.None || t == MarkerType.Undefined) return ListKind.None;
+            if (t == MarkerType.Bullet) return ListKind.Bullet;
+            return fmt.ListStyle == MarkerStyle.Parenthesis ? ListKind.Layered : ListKind.Numbered;
+        }
+
+        private void ApplyLevel(ITextParagraphFormat fmt, int level, ListKind kind)
+        {
+            fmt.ListLevelIndex = level;
+            if (kind == ListKind.Bullet)
+            {
+                fmt.ListType = MarkerType.Bullet;
+            }
+            else
+            {
+                fmt.ListType = NumberedLevels[level];
+                fmt.ListStyle = kind == ListKind.Layered ? MarkerStyle.Parenthesis : MarkerStyle.Period;
+                fmt.ListStart = 1;
+            }
+            fmt.SetIndents(-Hanging, Hanging + level * Step, 0);   // indent last
+        }
+
+        private void RemoveList(ITextParagraphFormat fmt)
+        {
+            fmt.ListType = MarkerType.None;
+            fmt.ListLevelIndex = 0;
+            fmt.SetIndents(0, 0, 0);
+        }
+
+        private void ToggleList(ListKind kind)
+        {
+            var fmt = editor.Document.Selection.ParagraphFormat;
+            var current = GetKind(fmt);
+
+            if (current == kind)
+                RemoveList(fmt);
+            else
+            {
+                int level = current == ListKind.None ? 0 : Math.Max(0, fmt.ListLevelIndex);
+                ApplyLevel(fmt, Math.Min(level, NumberedLevels.Length - 1), kind);
+            }
+
+            UpdateListButtons();
+            editor.Focus(FocusState.Programmatic);
+        }
+
+        private void BulletList(object s, RoutedEventArgs e) => ToggleList(ListKind.Bullet);
+        private void NumberedList(object s, RoutedEventArgs e) => ToggleList(ListKind.Numbered);
+        private void LayeredList(object s, RoutedEventArgs e) => ToggleList(ListKind.Layered);
+
+        private void ChangeListLevel(RichEditBox editor, int delta)
+        {
+            var fmt = editor.Document.Selection.ParagraphFormat;
+            var kind = GetKind(fmt);
+            if (kind == ListKind.None) return;
+
+            int current = Math.Max(0, fmt.ListLevelIndex);
+            int level = Math.Clamp(current + delta, 0, NumberedLevels.Length - 1);
+            if (level == current) return;
+
+            ApplyLevel(fmt, level, kind);
+        }
+
+        private void UpdateListButtons()
+        {
+            var kind = GetKind(editor.Document.Selection.ParagraphFormat);
+            BulletListButton.IsChecked = kind == ListKind.Bullet;
+            NumberedListButton.IsChecked = kind == ListKind.Numbered;
+            LayeredListButton.IsChecked = kind == ListKind.Layered;
+        }
+
+        private void editor_KeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+        {
+            if (e.Key != VirtualKey.Tab) return;
+
+            var editor = (RichEditBox)sender;
+            if (editor.Document.Selection.ParagraphFormat.ListType == MarkerType.None) return;
+
+            bool shift = InputKeyboardSource
+                .GetKeyStateForCurrentThread(VirtualKey.Shift)
+                .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+
+            ChangeListLevel(editor, shift ? -1 : +1);
+            e.Handled = true;
         }
     }
 }
