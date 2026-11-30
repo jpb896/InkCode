@@ -2,6 +2,9 @@ using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Markup;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using System;
 using WinUI3Localizer;
@@ -44,14 +47,17 @@ namespace InkCode
             ILocalizer localizer = Localizer.Get();
             MenuFlyoutItem newrtf = new();
             MenuFlyoutItem newcode = new();
-            MenuFlyoutItem newcode_m = new();
+            MenuFlyoutItem newmath = new();
             newrtf.Text = localizer.GetLocalizedString("NewRTF");
             newrtf.Click += Newrtf_Click;
             newcode.Text = localizer.GetLocalizedString("NewCode");
             newcode.Click += Newcode_Click;
+            newmath.Text = localizer.GetLocalizedString("NewMath");
+            newmath.Click += Newmath_Click;
             MenuFlyout menuFlyout = new();
             menuFlyout.Items.Add(newcode);
             menuFlyout.Items.Add(newrtf);
+            menuFlyout.Items.Add(newmath);
             menuFlyout.ShowAt(sender);
         }
 
@@ -94,11 +100,37 @@ namespace InkCode
             }
         }
 
+        private void Newmath_Click(object sender, RoutedEventArgs e)
+        {
+            ILocalizer localizer = Localizer.Get();
+
+            var tab = new TabViewItem
+            {
+                Header = localizer.GetLocalizedString("Untitled"),
+                IconSource = new FontIconSource
+                {
+                    Glyph = "\uE100",
+                    FontFamily = new FontFamily("ms-appx:///Assets/Fonts/InkCodeIcons.ttf#InkCode Icons"),
+                    FontSize = 12
+                },
+                Content = new MathPage()
+            };
+            Tabs.TabItems.Add(tab);
+            if (Tabs.TabItems.Count == 1)
+            {
+                Tabs.SelectedItem = Tabs.TabItems[0];
+            }
+        }
+
         private async void TabCloseRequested(TabView sender, TabViewTabCloseRequestedEventArgs args)
         {
             if ((Tabs.SelectedItem as TabViewItem).Content as RichTextPage != null)
             {
                 await ((Tabs.SelectedItem as TabViewItem).Content as RichTextPage).ShowUnsavedDialog(args.Tab);
+            }
+            if ((Tabs.SelectedItem as TabViewItem).Content as MathPage != null)
+            {
+                await ((Tabs.SelectedItem as TabViewItem).Content as MathPage).ShowUnsavedDialog(args.Tab);
             }
             else
             {

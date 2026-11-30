@@ -316,4 +316,7 @@
   <data name="HashButton.Text" xml:space="preserve">
     <value>Hash computation, Base64 manipulation</value>
   </data>
+  <data name="NewMath" xml:space="preserve">
+    <value>New math document</value>
+  </data>
 </root>

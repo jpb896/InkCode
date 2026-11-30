@@ -17,10 +17,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Remove="Assets\changelog.md" />
+    <Content Remove="Assets\InkCodeIcons.ttf" />
   </ItemGroup>
   <ItemGroup>
+    <None Remove="Assets\math_mode_x2_24_regular.svg" />
     <None Remove="ChangelogDialog.xaml" />
     <None Remove="ComputeHashDialogContent.xaml" />
+    <None Remove="MathIcons.xaml" />
+    <None Remove="MathPage.xaml" />
     <None Remove="SettingsPage.xaml" />
   </ItemGroup>
 
@@ -121,6 +125,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Content Update="Assets\Fonts\InkCodeIcons.ttf">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Update="Assets\math_mode_x2_24_regular.svg">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
 	  <Content Update="Strings\mw-MW\Resources.resw">
 	    <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 	  </Content>
@@ -130,6 +140,12 @@
 	  <None Update="Assets\changelog.md">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
+	  <Page Update="MathIcons.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Update="MathPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	  <Page Update="ComputeHashDialogContent.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </Page>
