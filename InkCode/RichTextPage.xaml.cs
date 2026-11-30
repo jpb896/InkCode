@@ -534,40 +534,46 @@ namespace InkCode
             e.Handled = true;
         }
 
-        private void ColorButton_Click(object sender, RoutedEventArgs e)
+        public List<ColorSwatch> Swatches { get; } = new()
+{
+    new("Red",    Color.FromArgb(255, 255,  75,  75)),
+    new("Orange", Color.FromArgb(255, 255, 160,  50)),
+    new("Yellow", Color.FromArgb(255, 255, 220,  60)),
+    new("Green",  Color.FromArgb(255,  70, 190, 100)),
+    new("Teal",   Color.FromArgb(255,  40, 190, 190)),
+    new("Blue",   Color.FromArgb(255,  70, 140, 255)),
+    new("Purple", Color.FromArgb(255, 160, 110, 240)),
+    new("Pink",   Color.FromArgb(255, 240, 120, 190)),
+    new("White",  Color.FromArgb(255, 255, 255, 255)),
+    new("Light gray", Color.FromArgb(255, 190, 190, 190)),
+    new("Gray",   Color.FromArgb(255, 128, 128, 128)),
+    new("Black",  Color.FromArgb(255,   0,   0,   0)),
+};
+
+        private void FontColorGrid_ItemClick(object sender, ItemClickEventArgs e)
         {
-            // Extract the color of the button that was clicked.
-            Button clickedColor = (Button)sender;
-            var rectangle = (Microsoft.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
-            var color = ((Microsoft.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
-
-            editor.Document.Selection.CharacterFormat.ForegroundColor = color;
-
+            var swatch = (ColorSwatch)e.ClickedItem;
+            editor.Document.Selection.CharacterFormat.ForegroundColor = swatch.Color;
+            fontColorBar.Fill = swatch.Brush;
             fontColorButton.Flyout.Hide();
-            editor.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
-            //currentColor = color;
+            editor.Focus(FocusState.Programmatic);
         }
 
-        private void BackgroundColorButton_Click(object sender, RoutedEventArgs e)
+        private void HighlightGrid_ItemClick(object sender, ItemClickEventArgs e)
         {
-            // Extract the color of the button that was clicked.
-            Button clickedColor = (Button)sender;
-            var rectangle = (Microsoft.UI.Xaml.Shapes.Rectangle)clickedColor.Content;
-            var color = ((Microsoft.UI.Xaml.Media.SolidColorBrush)rectangle.Fill).Color;
-
-            editor.Document.Selection.CharacterFormat.BackgroundColor = color;
-
-            fontColorButton.Flyout.Hide();
-            editor.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
-            //currentColor = color;
+            var swatch = (ColorSwatch)e.ClickedItem;
+            editor.Document.Selection.CharacterFormat.BackgroundColor = swatch.Color;
+            highlightColorBar.Fill = swatch.Brush;
+            highlightColorButton.Flyout.Hide();   // your old code hid fontColorButton's flyout here
+            editor.Focus(FocusState.Programmatic);
         }
 
-        private void editor_TextChanged(object sender, RoutedEventArgs e)
+        private void NoHighlight_Click(object sender, RoutedEventArgs e)
         {
-           //if (editor.Document.Selection.CharacterFormat.ForegroundColor != currentColor)
-           //{
-           //     editor.Document.Selection.CharacterFormat.ForegroundColor = currentColor;
-           //}
+            // Transparent background = no highlight
+            editor.Document.Selection.CharacterFormat.BackgroundColor = Color.FromArgb(0, 0, 0, 0);
+            highlightColorButton.Flyout.Hide();
+            editor.Focus(FocusState.Programmatic);
         }
     }
 }
