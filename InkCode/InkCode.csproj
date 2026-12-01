@@ -153,6 +153,9 @@
 	  <Page Update="ChangelogDialog.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </Page>
+	  <Page Update="Styles\RibbonRefresh.xaml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Page>
 	</ItemGroup>
 
 	<ItemGroup>

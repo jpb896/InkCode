@@ -32,36 +32,36 @@
     </Page.Resources>
 
     <Frame VerticalAlignment="Stretch">
-        <Grid VerticalAlignment="Stretch" RowSpacing="8">
-            <Grid.Resources>
-                <ResourceDictionary>
-                    <ResourceDictionary.ThemeDictionaries>
-                        <ResourceDictionary x:Key="Default">
-                            <!-- One swatch template shared by both color flyouts -->
-                            <DataTemplate x:Key="ColorSwatchTemplate" x:DataType="local:ColorSwatch">
-                                <Border Width="24" Height="24" CornerRadius="4"
-            Background="{x:Bind Brush}"
-            BorderThickness="1"
-            BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
-            ToolTipService.ToolTip="{x:Bind Name}"
-            AutomationProperties.Name="{x:Bind Name}"/>
-                            </DataTemplate>
+        <Frame.Resources>
+            <ResourceDictionary>
+                <ResourceDictionary.ThemeDictionaries>
+                    <ResourceDictionary x:Key="Default">
+                        <!-- One swatch template shared by both color flyouts -->
+                        <DataTemplate x:Key="ColorSwatchTemplate" x:DataType="local:ColorSwatch">
+                            <Border Width="24" Height="24" CornerRadius="4"
+Background="{x:Bind Brush}"
+BorderThickness="1"
+BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
+ToolTipService.ToolTip="{x:Bind Name}"
+AutomationProperties.Name="{x:Bind Name}"/>
+                        </DataTemplate>
 
-                            <ItemsPanelTemplate x:Key="ColorGridPanel">
-                                <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="4"/>
-                            </ItemsPanelTemplate>
+                        <ItemsPanelTemplate x:Key="ColorGridPanel">
+                            <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="4"/>
+                        </ItemsPanelTemplate>
 
-                            <Style x:Key="ColorGridStyle" TargetType="GridView">
-                                <Setter Property="SelectionMode" Value="None"/>
-                                <Setter Property="IsItemClickEnabled" Value="True"/>
-                                <Setter Property="ItemTemplate" Value="{StaticResource ColorSwatchTemplate}"/>
-                                <Setter Property="ItemsPanel" Value="{StaticResource ColorGridPanel}"/>
-                                <Setter Property="Padding" Value="0"/>
-                            </Style>
-                        </ResourceDictionary>
-                    </ResourceDictionary.ThemeDictionaries>
-                </ResourceDictionary>
-            </Grid.Resources>
+                        <Style x:Key="ColorGridStyle" TargetType="GridView">
+                            <Setter Property="SelectionMode" Value="None"/>
+                            <Setter Property="IsItemClickEnabled" Value="True"/>
+                            <Setter Property="ItemTemplate" Value="{StaticResource ColorSwatchTemplate}"/>
+                            <Setter Property="ItemsPanel" Value="{StaticResource ColorGridPanel}"/>
+                            <Setter Property="Padding" Value="0"/>
+                        </Style>
+                    </ResourceDictionary>
+                </ResourceDictionary.ThemeDictionaries>
+            </ResourceDictionary>
+        </Frame.Resources>
+        <Grid VerticalAlignment="Stretch" RowSpacing="8" local:RibbonStyle.Enabled="True">
             <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>

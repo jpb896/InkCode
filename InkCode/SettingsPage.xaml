@@ -33,6 +33,11 @@
             <controls:SettingsCard l:Uids.Uid="RevealFocusCard">
                 <ToggleSwitch x:Name="FocusSwitch" Toggled="FocusSwitch_Toggled"/>
             </controls:SettingsCard>
+            <controls:SettingsCard l:Uids.Uid="SpatialAudioCard">
+                <ToggleSwitch x:Name="RefreshRibbonToggle"
+              OnContent="Refresh enabled" OffContent="Refresh disabled"
+              Toggled="RefreshRibbonToggle_Toggled"/>
+            </controls:SettingsCard>
             <controls:SettingsCard l:Uids.Uid="LocalizationCard">
                 <ComboBox x:Name="LocalizationComboBox" SelectionChanged="LocalizationComboBox_SelectionChanged"/>
             </controls:SettingsCard>

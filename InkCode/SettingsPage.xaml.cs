@@ -42,6 +42,7 @@ namespace InkCode
             {  
                 FocusSwitch.IsOn = false;
             }
+            RefreshRibbonToggle.IsOn = StyleSettings.UseRefreshedRibbon;
             var languages = App.Localizer.GetAvailableLanguages();
             LocalizationComboBox.ItemsSource = languages;
             LocalizationComboBox.SelectedItem = App.Localizer.GetCurrentLanguage();
@@ -122,6 +123,11 @@ namespace InkCode
             {
                 App.Localizer.SetLanguage(selectedLang);
             }
+        }
+
+        private void RefreshRibbonToggle_Toggled(object sender, RoutedEventArgs e)
+        {
+            StyleSettings.Set(RefreshRibbonToggle.IsOn);
         }
     }
 }

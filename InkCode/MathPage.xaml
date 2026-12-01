@@ -32,7 +32,7 @@
     </Page.Resources>
 
 
-    <Grid VerticalAlignment="Stretch" RowSpacing="8">
+    <Grid VerticalAlignment="Stretch" RowSpacing="8" local:RibbonStyle.Enabled="True">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
