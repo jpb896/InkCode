@@ -363,7 +363,7 @@ editor.Editor.GetText(editor.Editor.Length), Windows.Security.Cryptography.Binar
 
         private async void OpenHashDialog(object sender, RoutedEventArgs e)
         {
-            string docText = editor.Editor.GetText(editor.Editor.Length);
+            string? docText = editor.Editor.GetText(editor.Editor.Length);
 
             // RichEditBox often appends a trailing carriage return (\r), clean it up:
             docText = docText?.TrimEnd('\r', '\n');

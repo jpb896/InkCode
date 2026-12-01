@@ -1,21 +1,12 @@
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
 using Microsoft.Windows.Storage.Pickers;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 using Windows.Storage;
 using Windows.Storage.Streams;
 using WinRT.Interop;
@@ -32,7 +23,7 @@ namespace InkCode
     public sealed partial class MathPage : Page
     {
 
-        TextBox authorBox = new TextBox();
+        private readonly TextBox authorBox = new();
         bool diag_open = false;
         string author = Environment.UserName;
         public string docText;
@@ -40,7 +31,7 @@ namespace InkCode
         public MathPage()
         {
             InitializeComponent();
-            editor.TextDocument.SetMathMode(Microsoft.UI.Text.RichEditMathMode.MathOnly);
+            editor.TextDocument.SetMathMode(RichEditMathMode.MathOnly);
         }
 
         public async Task ShowUnsavedDialog(TabViewItem tab)
@@ -58,7 +49,6 @@ namespace InkCode
                 XamlRoot = this.XamlRoot
             };
             diag.SecondaryButtonClick += Diag_CloseButtonClick;
-            //diag_open = true;
 
             ContentDialogResult result = await diag.ShowAsync();
             if (result == ContentDialogResult.Primary)
@@ -72,21 +62,6 @@ namespace InkCode
         {
             MainPage.current.notCancelClicked = true;
             MainPage.current.diagOpen = false;
-        }
-
-        private void editor_SelectionChanged(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void editor_KeyDown(object sender, KeyRoutedEventArgs e)
-        {
-
-        }
-
-        private void editor_TextChanged(object sender, RoutedEventArgs e)
-        {
-
         }
 
         private void OnKeyboardAcceleratorInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
@@ -150,8 +125,7 @@ namespace InkCode
 
         private async void Save()
         {
-            string rtfContent;
-            editor.Document.GetText(TextGetOptions.FormatRtf, out rtfContent);
+            editor.Document.GetText(TextGetOptions.FormatRtf, out string rtfContent);
             // Replace or insert the \generator tag
             // Pattern matches: {\*\generator ...;}
             string newGenerator = @"{\*\generator InkCode Dev 2.5}";
@@ -185,7 +159,7 @@ namespace InkCode
             ILocalizer localizer = Localizer.Get();
 
             // Dropdown of file types the user can save the file as
-            savePicker.FileTypeChoices.Add(localizer.GetLocalizedString("RichText"), new List<string>() { ".rtf" });
+            savePicker.FileTypeChoices.Add(localizer.GetLocalizedString("RichText"), [".rtf"]);
 
             // Default file name if the user does not type one in or select a file to replace
             savePicker.SuggestedFileName = localizer.GetLocalizedString("NewDoc");
