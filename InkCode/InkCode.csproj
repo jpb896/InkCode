@@ -20,10 +20,8 @@
     <Content Remove="Assets\InkCodeIcons.ttf" />
   </ItemGroup>
   <ItemGroup>
-    <None Remove="Assets\math_mode_x2_24_regular.svg" />
     <None Remove="ChangelogDialog.xaml" />
     <None Remove="ComputeHashDialogContent.xaml" />
-    <None Remove="MathIcons.xaml" />
     <None Remove="MathPage.xaml" />
     <None Remove="SettingsPage.xaml" />
   </ItemGroup>
@@ -140,9 +138,6 @@
 	  <None Update="Assets\changelog.md">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
-	  <Page Update="MathIcons.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </Page>
 	  <Page Update="MathPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </Page>

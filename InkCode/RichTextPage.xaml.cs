@@ -1,4 +1,3 @@
-using ABI.WinUIEditor;
 using Microsoft.UI.Input;
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
@@ -31,7 +30,7 @@ namespace InkCode
 
         bool diag_open = false;
         string author = Environment.UserName;
-        TextBox authorBox = new TextBox();
+        private readonly TextBox authorBox = new();
         public string docText;
 
         public RichTextPage()
@@ -332,10 +331,12 @@ namespace InkCode
         {
             ILocalizer localizer = Localizer.Get();
             authorBox.PlaceholderText = author;
-            ContentDialog authorDialog = new ContentDialog();
-            authorDialog.Title = localizer.GetLocalizedString("AuthorDiagTitle");
-            authorDialog.Content = authorBox;
-            authorDialog.PrimaryButtonText = localizer.GetLocalizedString("AuthorDiagPrimaryButtonText");
+            ContentDialog authorDialog = new ContentDialog
+            {
+                Title = localizer.GetLocalizedString("AuthorDiagTitle"),
+                Content = authorBox,
+                PrimaryButtonText = localizer.GetLocalizedString("AuthorDiagPrimaryButtonText")
+            };
             authorDialog.PrimaryButtonClick += AuthorDialog_PrimaryButtonClick;
             authorDialog.PrimaryButtonStyle = (Style)Application.Current.Resources["AccentButtonStyle"];
             authorDialog.CloseButtonText = localizer.GetLocalizedString("Cancel");
@@ -424,12 +425,14 @@ namespace InkCode
             // RichEditBox often appends a trailing carriage return (\r), clean it up:
             docText = docText?.TrimEnd('\r', '\n');
 
-            ContentDialog dialog = new ContentDialog();
-            dialog.Title = "Encode and decode Base64 strings, compute hashes";
-            dialog.Content = new ComputeHashDialogContent(docText); // Pass text directly
-            dialog.CloseButtonText = "Close";
-            dialog.DefaultButton = ContentDialogButton.Close;
-            dialog.XamlRoot = this.XamlRoot;
+            ContentDialog dialog = new ContentDialog
+            {
+                Title = "Encode and decode Base64 strings, compute hashes",
+                Content = new ComputeHashDialogContent(docText), // Pass text directly
+                CloseButtonText = "Close",
+                DefaultButton = ContentDialogButton.Close,
+                XamlRoot = this.XamlRoot
+            };
             await dialog.ShowAsync();
         }
 
@@ -454,7 +457,7 @@ namespace InkCode
             return fmt.ListStyle == MarkerStyle.Parenthesis ? ListKind.Layered : ListKind.Numbered;
         }
 
-        private void ApplyLevel(ITextParagraphFormat fmt, int level, ListKind kind)
+        private static void ApplyLevel(ITextParagraphFormat fmt, int level, ListKind kind)
         {
             fmt.ListLevelIndex = level;
             if (kind == ListKind.Bullet)
@@ -470,7 +473,7 @@ namespace InkCode
             fmt.SetIndents(-Hanging, Hanging + level * Step, 0);   // indent last
         }
 
-        private void RemoveList(ITextParagraphFormat fmt)
+        private static void RemoveList(ITextParagraphFormat fmt)
         {
             fmt.ListType = MarkerType.None;
             fmt.ListLevelIndex = 0;
@@ -498,7 +501,7 @@ namespace InkCode
         private void NumberedList(object s, RoutedEventArgs e) => ToggleList(ListKind.Numbered);
         private void LayeredList(object s, RoutedEventArgs e) => ToggleList(ListKind.Layered);
 
-        private void ChangeListLevel(RichEditBox editor, int delta)
+        private static void ChangeListLevel(RichEditBox editor, int delta)
         {
             var fmt = editor.Document.Selection.ParagraphFormat;
             var kind = GetKind(fmt);
@@ -534,8 +537,8 @@ namespace InkCode
             e.Handled = true;
         }
 
-        public List<ColorSwatch> Swatches { get; } = new()
-{
+        public List<ColorSwatch> Swatches { get; } =
+[
     new("Red",    Color.FromArgb(255, 255,  75,  75)),
     new("Orange", Color.FromArgb(255, 255, 160,  50)),
     new("Yellow", Color.FromArgb(255, 255, 220,  60)),
@@ -548,7 +551,7 @@ namespace InkCode
     new("Light gray", Color.FromArgb(255, 190, 190, 190)),
     new("Gray",   Color.FromArgb(255, 128, 128, 128)),
     new("Black",  Color.FromArgb(255,   0,   0,   0)),
-};
+];
 
         private void FontColorGrid_ItemClick(object sender, ItemClickEventArgs e)
         {
