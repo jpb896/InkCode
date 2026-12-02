@@ -46,17 +46,41 @@ namespace InkCode
             MenuFlyoutItem newrtf = new();
             MenuFlyoutItem newcode = new();
             MenuFlyoutItem newmath = new();
+            MenuFlyoutItem newoxml = new();
             newrtf.Text = localizer.GetLocalizedString("NewRTF");
             newrtf.Click += Newrtf_Click;
             newcode.Text = localizer.GetLocalizedString("NewCode");
             newcode.Click += Newcode_Click;
             newmath.Text = localizer.GetLocalizedString("NewMath");
             newmath.Click += Newmath_Click;
+            newoxml.Text = localizer.GetLocalizedString("NewDOCX");
+            newoxml.Click += Newdocx_Click;
             MenuFlyout menuFlyout = new();
             menuFlyout.Items.Add(newcode);
             menuFlyout.Items.Add(newrtf);
             menuFlyout.Items.Add(newmath);
+            menuFlyout.Items.Add(newoxml);
             menuFlyout.ShowAt(sender);
+        }
+
+        private void Newdocx_Click(object sender, RoutedEventArgs e)
+        {
+            ILocalizer localizer = Localizer.Get();
+            var iconSource = new FontIconSource
+            {
+                Glyph = "\uE8A5"
+            };
+            var tab = new TabViewItem
+            {
+                Header = localizer.GetLocalizedString("Untitled"),
+                IconSource = iconSource,
+                Content = new OpenXMLTextPage()
+            };
+            Tabs.TabItems.Add(tab);
+            if (Tabs.TabItems.Count == 1)
+            {
+                Tabs.SelectedItem = Tabs.TabItems[0];
+            }
         }
 
         private void Newrtf_Click(object sender, RoutedEventArgs e)
@@ -126,9 +150,13 @@ namespace InkCode
             {
                 await ((Tabs.SelectedItem as TabViewItem).Content as RichTextPage).ShowUnsavedDialog(args.Tab);
             }
-            if ((Tabs.SelectedItem as TabViewItem).Content as MathPage != null)
+            else if ((Tabs.SelectedItem as TabViewItem).Content as MathPage != null)
             {
                 await ((Tabs.SelectedItem as TabViewItem).Content as MathPage).ShowUnsavedDialog(args.Tab);
+            }
+            else if ((Tabs.SelectedItem as TabViewItem).Content as RichTextPage != null)
+            {
+                await ((Tabs.SelectedItem as TabViewItem).Content as RichTextPage).ShowUnsavedDialog(args.Tab);
             }
             else
             {

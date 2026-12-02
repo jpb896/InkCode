@@ -23,6 +23,7 @@
     <None Remove="ChangelogDialog.xaml" />
     <None Remove="ComputeHashDialogContent.xaml" />
     <None Remove="MathPage.xaml" />
+    <None Remove="OpenXMLTextPage.xaml" />
     <None Remove="SettingsPage.xaml" />
   </ItemGroup>
 
@@ -65,6 +66,7 @@
     <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.3.260402-preview2" />
     <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.3.260402-preview2" />
     <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.260402-preview2" />
+    <PackageReference Include="DocxEditBox.WinUI" Version="0.1.0-preview.1" />
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.29648.1000-preview" />
     <PackageReference Include="WinUI3Localizer" Version="2.3.0" />
@@ -138,6 +140,9 @@
 	  <None Update="Assets\changelog.md">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
+	  <Page Update="OpenXMLTextPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
 	  <Page Update="MathPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </Page>
