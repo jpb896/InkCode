@@ -5,7 +5,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:InkCode"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:controls="using:CommunityToolkit.WinUI.Controls" xmlns:l="using:WinUI3Localizer"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:l="using:WinUI3Localizer"
     mc:Ignorable="d">
 
     <Grid RowSpacing="8">
@@ -20,7 +22,8 @@
             </TitleBar.IconSource>
         </TitleBar>
         <TextBlock Style="{StaticResource TitleTextBlockStyle}" Grid.Row="1" Padding="8,0,8,0" l:Uids.Uid="SettingsTitle"/>
-        <StackPanel Orientation="Vertical" Spacing="8" Grid.Row="2" Padding="8,0,8,0">
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical" Spacing="8" Grid.Row="2" Padding="8,0,8,24">
             <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" l:Uids.Uid="AppearanceBehaviorTitle"/>
             <controls:SettingsExpander l:Uids.Uid="SoundExpander">
                 <ToggleSwitch x:Name="SoundSwitch" Toggled="SoundSwitch_Toggled"/>
@@ -59,5 +62,6 @@
                 </controls:SettingsExpander.Items>
             </controls:SettingsExpander>
         </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
