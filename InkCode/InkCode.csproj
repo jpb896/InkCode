@@ -59,18 +59,18 @@
     <ProjectCapability Include="Msix" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock" Version="0.1.261201-build.2727" />
-    <PackageReference Include="CommunityToolkit.Labs.WinUI.Controls.Ribbon" Version="0.1.261201-build.2727" />
+    <PackageReference Include="CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock" Version="0.1.261228-build.2812" />
+    <PackageReference Include="CommunityToolkit.Labs.WinUI.Controls.Ribbon" Version="0.1.261228-build.2812" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="CommunityToolkit.WinUI.Animations" Version="8.3.260402-preview2" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.3.260402-preview2" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.3.260402-preview2" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.260402-preview2" />
+    <PackageReference Include="CommunityToolkit.WinUI.Animations" Version="9.0.261223-preview1" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="9.0.261223-preview1" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="9.0.261223-preview1" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="9.0.261223-preview1" />
     <PackageReference Include="DocxEditBox.WinUI" Version="0.1.0-preview.1" />
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.29648.1000-preview" />
     <PackageReference Include="WinUI3Localizer" Version="2.3.0" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.1-experimental" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
 	<PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.2.0" />
   </ItemGroup>
   <ItemGroup>
