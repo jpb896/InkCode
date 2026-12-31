@@ -5,7 +5,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:InkCode"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:controls="using:CommunityToolkit.WinUI.Controls" xmlns:l="using:WinUI3Localizer"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:l="using:WinUI3Localizer"
     mc:Ignorable="d">
 
     <Grid RowSpacing="8">
@@ -20,39 +22,41 @@
             </TitleBar.IconSource>
         </TitleBar>
         <TextBlock Style="{StaticResource TitleTextBlockStyle}" Grid.Row="1" Padding="8,0,8,0" l:Uids.Uid="SettingsTitle"/>
-        <StackPanel Orientation="Vertical" Spacing="8" Grid.Row="2" Padding="8,0,8,0">
-            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" l:Uids.Uid="AppearanceBehaviorTitle"/>
-            <controls:SettingsExpander l:Uids.Uid="SoundExpander">
-                <ToggleSwitch x:Name="SoundSwitch" Toggled="SoundSwitch_Toggled"/>
-                <controls:SettingsExpander.Items>
-                    <controls:SettingsCard l:Uids.Uid="SpatialAudioCard">
-                        <ToggleSwitch x:Name="SpatialSwitch" Toggled="SpatialSwitch_Toggled"/>
-                    </controls:SettingsCard>
-                </controls:SettingsExpander.Items>
-            </controls:SettingsExpander>
-            <controls:SettingsCard l:Uids.Uid="RevealFocusCard">
-                <ToggleSwitch x:Name="FocusSwitch" Toggled="FocusSwitch_Toggled"/>
-            </controls:SettingsCard>
-            <controls:SettingsCard l:Uids.Uid="LocalizationCard">
-                <ComboBox x:Name="LocalizationComboBox" SelectionChanged="LocalizationComboBox_SelectionChanged"/>
-            </controls:SettingsCard>
-            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" l:Uids.Uid="AboutTitle"/>
-            <controls:SettingsExpander Header="InkCode" Description="2.5.1">
-                <controls:SettingsExpander.HeaderIcon>
-                    <ImageIcon Source="/inkcode.ico"/>
-                </controls:SettingsExpander.HeaderIcon>
-                <controls:SettingsExpander.Content>
-                    <TextBlock x:Name="BuildDateTextBlock"/>
-                </controls:SettingsExpander.Content>
-                <controls:SettingsExpander.Items>
-                    <controls:SettingsCard Header="Licensed under the MIT License" Description="©️ 2025-2026 jpb and contributors"></controls:SettingsCard>
-                    <controls:SettingsCard Header="Check out the code">
-                        <TextBlock FontFamily="Cascadia Code" IsTextSelectionEnabled="True">git clone https://github.com/jpb896/InkCode</TextBlock>
-                    </controls:SettingsCard>
-                    <controls:SettingsCard Header="Changelog" Description="Find out what's new in this release of InkCode" Click="ShowChangelog" IsClickEnabled="True"></controls:SettingsCard>
-                    <controls:SettingsCard x:Name="AcknowledgementsCard" Header="Acknowledgements" Description="This project would not be possible without:&#x0a;   - the Windows App SDK and WinUI3 UI framework&#x0a;   - WinUIEdit (code editor control)&#x0a;   - TowPad (tab and RichEditBox style (slightly modified), RTF cut/copy/paste logic)&#x0a;   - The support and encouragement of multiple people during early development phases"></controls:SettingsCard>
-                </controls:SettingsExpander.Items>
-            </controls:SettingsExpander>
-        </StackPanel>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical" Spacing="8" Padding="8,0,8,24">
+                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" l:Uids.Uid="AppearanceBehaviorTitle"/>
+                <controls:SettingsExpander l:Uids.Uid="SoundExpander">
+                    <ToggleSwitch x:Name="SoundSwitch" Toggled="SoundSwitch_Toggled"/>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard l:Uids.Uid="SpatialAudioCard">
+                            <ToggleSwitch x:Name="SpatialSwitch" Toggled="SpatialSwitch_Toggled"/>
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+                <controls:SettingsCard l:Uids.Uid="RevealFocusCard">
+                    <ToggleSwitch x:Name="FocusSwitch" Toggled="FocusSwitch_Toggled"/>
+                </controls:SettingsCard>
+                <controls:SettingsCard l:Uids.Uid="LocalizationCard">
+                    <ComboBox x:Name="LocalizationComboBox" SelectionChanged="LocalizationComboBox_SelectionChanged"/>
+                </controls:SettingsCard>
+                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" l:Uids.Uid="AboutTitle"/>
+                <controls:SettingsExpander Header="InkCode" Description="2.5.1">
+                    <controls:SettingsExpander.HeaderIcon>
+                        <ImageIcon Source="/inkcode.ico"/>
+                    </controls:SettingsExpander.HeaderIcon>
+                    <controls:SettingsExpander.Content>
+                        <TextBlock x:Name="BuildDateTextBlock"/>
+                    </controls:SettingsExpander.Content>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard Header="Licensed under the MIT License" Description="©️ 2025-2026 jpb and contributors"></controls:SettingsCard>
+                        <controls:SettingsCard Header="Check out the code">
+                            <TextBlock FontFamily="Cascadia Code" IsTextSelectionEnabled="True">git clone https://github.com/jpb896/InkCode</TextBlock>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard Header="Changelog" Description="Find out what's new in this release of InkCode" Click="ShowChangelog" IsClickEnabled="True"></controls:SettingsCard>
+                        <controls:SettingsCard x:Name="AcknowledgementsCard" Header="Acknowledgements" Description="This project would not be possible without:&#x0a;   - the Windows App SDK and WinUI3 UI framework&#x0a;   - WinUIEdit (code editor control)&#x0a;   - TowPad (tab and RichEditBox style (slightly modified), RTF cut/copy/paste logic)&#x0a;   - The support and encouragement of multiple people during early development phases"></controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
